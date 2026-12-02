@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B0B1D">
+  <meta name="description" content="Интерактивная игра-ходилка по геометрии для 9 класса: теория, практические задания и бонусные события.">
+  <meta property="og:title" content="Векторный маршрут — интерактивная игра по теме «Векторы»">
+  <meta property="og:description" content="Образовательная игра-ходилка по теме «Векторы» для 9 класса.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/brand/og-cover.png">
+  <link rel="icon" href="assets/brand/logo-mark.svg" type="image/svg+xml">
+  <title>Векторный маршрут — интерактивная игра по теме «Векторы»</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assets/css/neo-pixel-theme.css">
+  <link rel="stylesheet" href="board/board-field.css">
+  <link rel="stylesheet" href="assets/css/laptop-game-layout.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-cluster">
+      <img class="brand-lockup" src="assets/brand/logo-lockup.svg" alt="Векторный маршрут">
+      <div class="brand-meta">
+        <span class="brand-code">VR / LAB 09</span>
+        <span class="brand-subline">Математика · геометрия · 9 класс</span>
+      </div>
+    </div>
+    <div class="topbar-tools">
+      <div class="signal-indicator"><i></i><span>СИГНАЛ СТАБИЛЕН</span></div>
+      <div class="top-actions">
+        <button class="button button-quiet" data-action="show-rules"><span class="button-symbol">?</span>Правила</button>
+        <button class="button button-secondary" data-demo-action="open"><span class="button-symbol">▶</span>Демо для преподавателя</button>
+        <button class="button button-primary" data-action="new-game"><span class="button-symbol">↻</span>Новая партия</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section id="setupScreen" class="setup-screen panel">
+      <div class="setup-hero-strip">
+        <div class="setup-hero-copy">
+          <p class="eyebrow"><span class="eyebrow-mark"></span>ПРОТОКОЛ ЗАПУСКА · МИССИЯ 001</p>
+          <h2>Прокладываем<br><em>векторный маршрут</em></h2>
+          <p class="muted">Соберите экипажи, определите порядок жеребьёвкой и отправляйтесь исследовать поле. Баллы решают всё — не скорость.</p>
+          <div class="hero-tags"><span>01 / КОМАНДЫ</span><span>02 / КУБИК</span><span>03 / КАРТОЧКИ</span></div>
+        </div>
+        <div class="setup-hero-art" aria-hidden="true">
+          <img class="hero-planet" src="assets/props/planet-ring.svg" alt="">
+          <img class="hero-ufo" src="assets/props/ufo.svg" alt="">
+          <img class="hero-satellite" src="assets/props/satellite.svg" alt="">
+          <span class="orbit-label orbit-label-top">VECTOR FIELD / 146 STEPS</span>
+          <span class="orbit-label orbit-label-bottom">READY TO TRANSMIT</span>
+        </div>
+      </div>
+      <div class="section-heading setup-section-heading">
+        <div>
+          <p class="eyebrow">СТАНЦИЯ УПРАВЛЕНИЯ</p>
+          <h2>Настройка партии</h2>
+          <p class="muted">Добавьте участников. Очерёдность хода будет определена случайной жеребьёвкой.</p>
+        </div>
+        <div class="setup-heading-stamp"><strong>01</strong><span>SETUP<br>PHASE</span></div>
+      </div>
+      <div class="setup-grid">
+        <div class="setup-main">
+          <label class="field-label" for="participantMode">Формат игры</label>
+          <select id="participantMode" class="input-control">
+            <option value="teams">Командная игра</option>
+            <option value="individual">Индивидуальная игра</option>
+          </select>
+          <div class="participants-header">
+            <h3 id="participantsTitle">Команды</h3>
+            <span class="muted small" id="participantCounter">2 участника</span>
+          </div>
+          <div id="participantsList" class="participants-list"></div>
+          <button class="button button-secondary" data-action="add-participant">+ Добавить участника</button>
+          <div class="setup-note">
+            <strong>Обратите внимание.</strong> Партия рассчитана на 2–8 команд или игроков. Каждый участник играет на одном общем поле; для хода и проверки ответа компьютер нужен только ведущему.
+          </div>
+        </div>
+        <aside class="setup-aside">
+          <div class="setup-card-fan" aria-hidden="true">
+            <img class="fan-card fan-card-back" src="assets/cards/card-back.svg" alt="">
+            <img class="fan-card fan-card-question" src="assets/cards/question-card.svg" alt="">
+            <img class="fan-card fan-card-task" src="assets/cards/challenge-card.svg" alt="">
+          </div>
+          <div class="aside-kicker">GAME SYSTEM / DECK CONTROL</div>
+          <h3>Правила распределения карточек</h3>
+          <div class="quota-preview" id="quotaPreview"></div>
+          <ul class="rules-list">
+            <li>Вопросы и задания — общие, каждая карточка используется один раз.</li>
+            <li>Бонусы выбираются случайно и возвращаются в колоду.</li>
+            <li>На финише команда получает недостающие гарантированные карточки.</li>
+            <li>Победитель определяется по баллам, а не по скорости прохождения.</li>
+          </ul>
+          <button class="button button-primary button-wide" data-action="start-game">Провести жеребьёвку и начать</button>
+        </aside>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="game-screen hidden">
+      <div class="game-toolbar panel">
+        <div class="game-heading-group">
+          <p class="eyebrow">LIVE SESSION / VECTOR FIELD 09</p>
+          <h2 id="gameHeading">Игровое поле</h2>
+        </div>
+        <div class="game-toolbar-meta">
+          <div class="toolbar-status">
+            <span id="turnOrderLabel" class="muted small"></span>
+            <span id="gameStatus" class="status-pill">Партия идёт</span>
+          </div>
+          <div class="board-legend" aria-label="Обозначения клеток">
+            <span><i class="legend-box legend-question"></i>Вопрос</span>
+            <span><i class="legend-box legend-task"></i>Задание</span>
+            <span><i class="legend-box legend-bonus"></i>Бонус</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-layout">
+        <section class="board-panel panel game-board-console" aria-label="Игровая сцена">
+          <div class="board-workspace">
+            <div class="board-command-rail">
+              <section class="panel current-panel" id="currentPlayerPanel" aria-label="Текущий участник"></section>
+              <section class="panel controls-panel" id="turnControls" aria-label="Управление текущим ходом"></section>
+            </div>
+
+            <div id="boardViewport" class="board-viewport">
+              <div id="board" class="board-host" aria-label="Полноразмерное непрерывное игровое поле"></div>
+            </div>
+
+            <div class="board-status-rail">
+              <section class="panel score-panel" aria-label="Текущий рейтинг">
+                <div class="panel-title-row"><h3>СЧЁТ ЭКИПАЖЕЙ</h3><span class="score-panel-note">ОЧКИ ЗА ОТВЕТЫ</span></div>
+                <div id="scoreboard"></div>
+              </section>
+              <section class="panel log-panel" aria-label="История партии">
+                <details class="log-details">
+                  <summary><span class="log-summary-icon">≋</span><span>ЖУРНАЛ</span><span class="log-summary-dot"></span></summary>
+                  <div class="log-popup">
+                    <div class="panel-title-row"><h3>История партии</h3><button class="text-button" data-action="clear-log">Очистить</button></div>
+                    <ol id="eventLog" class="event-log"></ol>
+                  </div>
+                </details>
+              </section>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="result-screen panel hidden"></section>
+    <section id="demoScreen" class="demo-screen hidden" aria-label="Демонстрационная версия для преподавателя"></section>
+  </main>
+
+  <div id="modalRoot"></div>
+  <div id="toastRoot" class="toast-root" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="board/board-layout.js"></script>
+  <script src="board/board-renderer.js"></script>
+  <script src="app.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>
