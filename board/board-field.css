@@ -1,0 +1,25 @@
+
+.board-field-shell{width:100%;min-width:0;overflow:hidden;padding:7px;border:1px solid rgba(117,153,205,.2);border-radius:17px;background:#0a1429;box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 12px 30px rgba(0,0,0,.2)}
+.board-field-svg{display:block;width:100%;height:auto;min-width:980px;margin:0 auto;font-family:Inter,ui-sans-serif,system-ui,sans-serif}
+.board-field-background{fill:#0c1930}
+.board-track-shadow{fill:none;stroke:#081121;stroke-width:27;stroke-linecap:round;stroke-linejoin:round}
+.board-track-line{fill:none;stroke:url(#vector-board-track);stroke-width:21;stroke-linecap:round;stroke-linejoin:round}
+.board-track-center{fill:none;stroke:rgba(130,166,212,.25);stroke-width:1.5;stroke-dasharray:4 9;stroke-linecap:round}
+.board-cell{cursor:default}
+.board-cell-face{fill:#1b2b4a;stroke:#415a80;stroke-width:1.25;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35));transition:fill .18s ease,stroke .18s ease}
+.board-cell--number .board-cell-face{fill:#1c2d4d}
+.board-cell--question .board-cell-face{fill:#143747;stroke:#56cfdf}
+.board-cell--task .board-cell-face{fill:#512e51;stroke:#df83d1}
+.board-cell--bonus .board-cell-face{fill:#554629;stroke:#f0c95d}
+.board-cell--start .board-cell-face,.board-cell--finish .board-cell-face{fill:#244b5a;stroke:#72dfdb}
+.board-cell-number{fill:#edf5ff;font-size:15px;font-weight:850;text-anchor:middle;dominant-baseline:middle}
+.board-cell-symbol{fill:#f5fbff;font-size:21px;font-weight:900;text-anchor:middle;dominant-baseline:middle}
+.board-cell-symbol--start,.board-cell-symbol--finish{fill:#a7f3e8;font-size:8px;letter-spacing:.3px}
+.board-cell-symbol--bonus{fill:#ffe28c}.board-cell-symbol--task{fill:#ffc4ef}.board-cell-symbol--question{fill:#8ceaf1}
+.board-cell-halo{fill:rgba(89,217,232,.11);stroke:#65e3ed;stroke-width:2;stroke-dasharray:4 3}
+.board-cell.is-active .board-cell-face{stroke:#fff0a6;stroke-width:2.4;filter:drop-shadow(0 0 7px rgba(104,223,237,.55))}
+.board-used-dot{fill:#83edb4;stroke:#0d2032;stroke-width:1.5}
+.board-token{pointer-events:none}.board-token-shadow{opacity:.9;stroke:#f4fbff;stroke-width:1.6}
+.board-end-label{fill:#6880a6;font-size:8px;font-weight:750;letter-spacing:1.4px}
+.board-load-error{padding:24px;color:#ffb9b9;text-align:center;border:1px solid rgba(255,120,120,.35);border-radius:12px}
+@media(max-width:1100px){.board-field-shell{overflow-x:auto}.board-field-svg{min-width:1000px}}
