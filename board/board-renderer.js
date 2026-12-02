@@ -20,7 +20,7 @@
     const activated = new Set(Array.isArray(settings.activatedCellIds) ? settings.activatedCellIds : []);
     const layout = window.VectorBoardLayout.create(DATA.rows);
     const points = layout.positions;
-    const activePosition = Number.isFinite(Number(settings.activePosition)) ? Number(settings.activePosition) : -1;
+    const activePosition = settings.activePosition == null ? -1 : (Number.isFinite(Number(settings.activePosition)) ? Number(settings.activePosition) : -1);
     const route = points.map((p,i) => (i ? 'L ' : 'M ') + p.x + ' ' + p.y).join(' ');
     const out = [];
     out.push('<div class="board-field-shell"><svg class="board-field-svg" viewBox="0 0 '+layout.width+' '+layout.height+'" role="img" aria-label="Непрерывное игровое поле из '+points.length+' клеток" xmlns="http://www.w3.org/2000/svg">');

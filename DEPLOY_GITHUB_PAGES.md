@@ -1,12 +1,8 @@
 # Публикация «Векторного маршрута»
 
-## Подготовка репозитория
+## Структура репозитория
 
-Создайте отдельный **public** GitHub repository для проекта (например, `vector-route`). При создании не добавляйте автоматически README, лицензию или `.gitignore`, если загружаете эту папку целиком.
-
-## Загрузка
-
-Загрузите все файлы и папки из этой папки непосредственно в корень репозитория. В корне должны находиться `index.html`, `app.js`, `data.js`, `styles.css`, а также папки `assets/`, `board/` и `.github/`.
+Исходные файлы игры находятся в корне репозитория. В корне должны находиться `index.html`, `app.js`, `data.js`, `demo.js`, `styles.css`, а также папки `assets/` и `board/`.
 
 Если используете GitHub Desktop:
 
@@ -17,14 +13,12 @@
 
 ## Включение GitHub Pages
 
-В репозитории откройте **Settings → Pages → Build and deployment → Source** и выберите **GitHub Actions**. Этот параметр задаётся один раз.
-
-Workflow `.github/workflows/deploy-pages.yml` автоматически соберёт и опубликует статические файлы при каждом push в `main`. Для ручного повторного запуска используйте **Actions → Deploy Vector Route to GitHub Pages → Run workflow**.
+В репозитории откройте **Settings → Pages** и проверьте источник публикации. При варианте публикации из ветки выберите `main` и папку `/(root)`. После обновления ветки `main` GitHub запускает системный процесс **pages build and deployment**; следить за его статусом можно в разделе **Actions**.
 
 ## Адрес сайта
 
-Для репозитория `OWNER/REPOSITORY` ожидаемый адрес проекта GitHub Pages:
+Для этого репозитория ожидаемый адрес проекта GitHub Pages:
 
-`https://OWNER.github.io/REPOSITORY/`
+`https://anastasiiia000.github.io/vectorgame/`
 
-Проверяйте окончательный адрес в **Settings → Pages** после успешного запуска workflow.
+Проверяйте окончательный адрес и статус публикации в **Settings → Pages**.
